@@ -113,19 +113,32 @@ export function PublicFeedPage() {
             ? <div className="public-loading"><LoadingState>Loading publications...</LoadingState></div>
             : <div className="pub-preview-list">
                 {recentPubs.map((pub) => (
-                  <div key={pub.id} className="pub-preview-row">
-                    <div className="pub-preview-left">
-                      <span className="pub-year">{pub.year ?? "n.d."}</span>
-                      <div className="pub-preview-copy">
-                        <strong>{pub.title}</strong>
-                        {pub.publisher && <span>{pub.publisher}</span>}
-                      </div>
-                    </div>
-                    <div className="pub-preview-right">
-                      <span className="status-pill status-published">{PUB_LABELS[pub.type]}</span>
-                      {pub.url && <a href={pub.url} target="_blank" rel="noreferrer" className="pub-ext-link" title="View publication"><ExternalLink size={13} /></a>}
-                    </div>
-                  </div>
+                  pub.url
+                    ? <a key={pub.id} href={pub.url} target="_blank" rel="noreferrer" className="pub-preview-row pub-preview-row-link">
+                        <div className="pub-preview-left">
+                          <span className="pub-year">{pub.year ?? "n.d."}</span>
+                          <div className="pub-preview-copy">
+                            <strong>{pub.title}</strong>
+                            {pub.publisher && <span>{pub.publisher}</span>}
+                          </div>
+                        </div>
+                        <div className="pub-preview-right">
+                          <span className="status-pill status-published">{PUB_LABELS[pub.type]}</span>
+                          <ExternalLink size={13} className="pub-row-icon" />
+                        </div>
+                      </a>
+                    : <Link key={pub.id} to="/research" className="pub-preview-row pub-preview-row-link">
+                        <div className="pub-preview-left">
+                          <span className="pub-year">{pub.year ?? "n.d."}</span>
+                          <div className="pub-preview-copy">
+                            <strong>{pub.title}</strong>
+                            {pub.publisher && <span>{pub.publisher}</span>}
+                          </div>
+                        </div>
+                        <div className="pub-preview-right">
+                          <span className="status-pill status-published">{PUB_LABELS[pub.type]}</span>
+                        </div>
+                      </Link>
                 ))}
               </div>}
         </section>
@@ -142,12 +155,12 @@ export function PublicFeedPage() {
             ? <div className="public-loading"><LoadingState>Loading achievements...</LoadingState></div>
             : <div className="ach-preview-grid">
                 {recentAchs.map((ach) => (
-                  <div key={ach.id} className="ach-preview-card">
+                  <Link key={ach.id} to={`/industry/${ach.id}`} className="ach-preview-card ach-preview-card-link">
                     <div className="ach-preview-year">{ach.year ?? "n.d."}</div>
                     <strong>{ach.title}</strong>
                     {ach.institution && <span>{ach.institution}</span>}
                     <span className="status-pill status-approved" style={{ marginTop: 6 }}>{ACH_LABELS[ach.type]}</span>
-                  </div>
+                  </Link>
                 ))}
               </div>}
         </section>
