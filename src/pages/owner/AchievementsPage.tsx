@@ -61,7 +61,7 @@ export function AchievementsPage() {
                     {items.map((ach) => (
                       <tr key={ach.id}>
                         <td>
-                          <div className="table-title">
+                          <Link to={`/owner/achievements/${ach.id}/edit`} className="table-title" style={{ textDecoration: "none", color: "inherit" }}>
                             <div style={{ width: 38, height: 38, borderRadius: 6, display: "grid", placeItems: "center", background: "var(--pale)", color: "var(--orange)", fontSize: 9, fontWeight: 800, flexShrink: 0 }}>
                               {ach.year ?? "—"}
                             </div>
@@ -69,7 +69,7 @@ export function AchievementsPage() {
                               <strong style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: 400 }}>{ach.title}</strong>
                               {ach.description && <small style={{ color: "var(--muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: 400 }}>{stripHtml(ach.description)}</small>}
                             </span>
-                          </div>
+                          </Link>
                         </td>
                         <td><span className={`status-pill ${TYPE_TONES[ach.type]}`}>{TYPE_LABELS[ach.type]}</span></td>
                         <td><span className="date-cell">{ach.institution ?? "—"}</span></td>

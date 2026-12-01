@@ -56,6 +56,7 @@ export const postsApi = {
     }
     return api.patch<{ data: Post }>(`/admin/posts/${id}`, input).then((r) => r.data.data);
   },
+  updateStatus: (id: string, status: PostStatus) => api.patch<{ data: Post }>(`/admin/posts/${id}/status`, { status }).then((r) => r.data.data),
   remove: (id: string) => api.delete(`/admin/posts/${id}`),
   comments: (status: Comment["status"]) => api.get<Paginated<Comment>>("/admin/comments", { params: { status } }).then((r) => r.data),
   moderate: (id: string, status: "approved" | "rejected") => api.patch(`/admin/comments/${id}`, { status }),

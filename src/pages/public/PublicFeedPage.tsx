@@ -44,8 +44,8 @@ export function PublicFeedPage() {
   return (
     <main className="public-main">
       <Helmet>
-        <title>The Written Record | Olaniyi Taiwo, PhD — Scholar in English Literature</title>
-        <meta name="description" content="The scholarly portfolio of Olaniyi Taiwo, PhD — literary critic, essayist, and researcher in English literature, language studies, and literary theory. Essays, publications, and academic research." />
+        <title>Taiwo Olaniyi | Scholar, Writer & Literary Critic</title>
+        <meta name="description" content="The scholarly portfolio of Taiwo Olaniyi — literary critic, essayist, and researcher in English literature, language studies, and literary theory. Essays, publications, and academic research." />
         <link rel="canonical" href="https://olaniyitaiwo.com/" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://olaniyitaiwo.com/" />

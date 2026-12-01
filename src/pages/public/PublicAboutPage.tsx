@@ -10,7 +10,7 @@ export function PublicAboutPage() {
   return (
     <main className="public-main">
       <Helmet>
-        <title>About Taiwo Olaniyi | Scholar, Writer &amp; Literary Critic</title>
+        <title>About Taiwo Olaniyi | Scholar, Writer & Literary Critic</title>
         <meta name="description" content="Learn about Taiwo Olaniyi, PhD — scholar, writer, and literary critic." />
       </Helmet>
       <div className="pub-page-wrap pub-about-wrap">

@@ -136,17 +136,39 @@ export function RichTextEditor({ value, onChange, placeholder }: Props) {
   const [imageInputVal, setImageInputVal] = useState("");
   const imageInputRef = useRef<HTMLInputElement>(null);
 
-  const setLink = useCallback(() => {
+  const [showLinkBar, setShowLinkBar] = useState(false);
+  const [linkInputVal, setLinkInputVal] = useState("");
+  const linkInputRef = useRef<HTMLInputElement>(null);
+
+  const openLinkBar = useCallback(() => {
     if (!editor) return;
     const prev = editor.getAttributes("link").href as string | undefined;
-    const url = window.prompt("URL", prev ?? "https://");
-    if (url === null) return;
-    if (url === "") { editor.chain().focus().unsetLink().run(); return; }
-    editor.chain().focus().extendMarkRange("link").setLink({ href: url }).run();
+    setLinkInputVal(prev ?? "https://");
+    setShowLinkBar(true);
+    setShowImageBar(false);
+    setTimeout(() => { linkInputRef.current?.focus(); linkInputRef.current?.select(); }, 30);
+  }, [editor]);
+
+  const applyLink = useCallback(() => {
+    if (!editor) return;
+    const url = linkInputVal.trim();
+    if (!url || url === "https://") {
+      editor.chain().focus().unsetLink().run();
+    } else {
+      editor.chain().focus().extendMarkRange("link").setLink({ href: url }).run();
+    }
+    setShowLinkBar(false);
+    setLinkInputVal("");
+  }, [editor, linkInputVal]);
+
+  const closeLinkBar = useCallback(() => {
+    setShowLinkBar(false);
+    setLinkInputVal("");
+    editor?.chain().focus().run();
   }, [editor]);
 
   const toggleImageBar = useCallback(() => {
-    setShowImageBar((v) => { if (!v) setTimeout(() => imageInputRef.current?.focus(), 30); return !v; });
+    setShowImageBar((v) => { if (!v) { setTimeout(() => imageInputRef.current?.focus(), 30); setShowLinkBar(false); } return !v; });
     setImageInputVal("");
   }, []);
 
@@ -265,7 +287,7 @@ export function RichTextEditor({ value, onChange, placeholder }: Props) {
 
         {/* Link */}
         <div className="rich-toolbar-group">
-          <ToolBtn title="Add link" active={editor.isActive("link")} onClick={setLink}><LinkIcon size={14} /></ToolBtn>
+          <ToolBtn title="Add link" active={editor.isActive("link") || showLinkBar} onClick={openLinkBar}><LinkIcon size={14} /></ToolBtn>
           {editor.isActive("link") && (
             <ToolBtn title="Remove link" onClick={() => editor.chain().focus().unsetLink().run()}><Unlink size={14} /></ToolBtn>
           )}
@@ -289,6 +311,29 @@ export function RichTextEditor({ value, onChange, placeholder }: Props) {
           </ToolBtn>
         </div>
       </div>
+
+      {showLinkBar && (
+        <div className="rich-image-bar">
+          <LinkIcon size={14} style={{ color: "#68718f", flexShrink: 0 }} />
+          <input
+            ref={linkInputRef}
+            type="url"
+            className="rich-image-input"
+            placeholder="https://example.com"
+            value={linkInputVal}
+            onChange={(e) => setLinkInputVal(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") { e.preventDefault(); applyLink(); }
+              if (e.key === "Escape") { closeLinkBar(); }
+            }}
+          />
+          <button type="button" className="button button-soft button-small" onClick={applyLink}>Apply</button>
+          {editor.isActive("link") && (
+            <button type="button" className="button button-outline button-small" onClick={() => { editor.chain().focus().unsetLink().run(); setShowLinkBar(false); }}>Remove</button>
+          )}
+          <button type="button" className="icon-button" title="Cancel" onClick={closeLinkBar}><X size={14} /></button>
+        </div>
+      )}
 
       {showImageBar && (
         <div className="rich-image-bar">

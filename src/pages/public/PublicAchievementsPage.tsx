@@ -1,5 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
+import { ArrowUpRight } from "lucide-react";
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
 import { achievementsApi } from "../../api";
 import { LoadingState } from "../../components/StateViews";
 import { messageFor } from "../../lib/format";
@@ -54,14 +56,14 @@ export function PublicAchievementsPage() {
                     </div>
                     <div className="pub-card-list">
                       {byYear[year].map((ach) => (
-                        <div key={ach.id} className="ach-row">
+                        <Link key={ach.id} to={`/industry/${ach.id}`} className="ach-row ach-row-link">
                           <span className={`status-pill ${TYPE_TONES[ach.type]} ach-row-pill`}>{TYPE_LABELS[ach.type]}</span>
                           <div className="ach-row-body">
-                            <p className="ach-row-title">{ach.title}</p>
+                            <p className="ach-row-title">{ach.title} <ArrowUpRight size={13} style={{ opacity: 0.45, verticalAlign: "middle" }} /></p>
                             {ach.institution && <p className="ach-row-institution">{ach.institution}</p>}
                             {ach.description && <div className="ach-row-desc" dangerouslySetInnerHTML={{ __html: ach.description }} />}
                           </div>
-                        </div>
+                        </Link>
                       ))}
                     </div>
                   </div>

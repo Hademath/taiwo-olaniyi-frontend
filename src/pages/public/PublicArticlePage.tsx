@@ -127,8 +127,8 @@ export function PublicArticlePage() {
       "url": SITE_URL,
     },
     "publisher": {
-      "@type": "Organization",
-      "name": "The Written Record",
+      "@type": "Person",
+      "name": "Taiwo Olaniyi",
       "url": SITE_URL,
     },
     "mainEntityOfPage": { "@type": "WebPage", "@id": ogUrl },
@@ -137,7 +137,7 @@ export function PublicArticlePage() {
   return (
     <main className="public-main public-article-main">
       <Helmet>
-        <title>{post.title} | The Written Record — Olaniyi Taiwo, PhD</title>
+        <title>{post.title} | Taiwo Olaniyi</title>
         <meta name="description" content={ogDesc} />
         <link rel="canonical" href={ogUrl} />
 
@@ -148,7 +148,7 @@ export function PublicArticlePage() {
         <meta property="og:description" content={ogDesc} />
         <meta property="og:image" content={ogImage} />
         <meta property="og:image:alt" content={post.title} />
-        <meta property="og:site_name" content="The Written Record" />
+        <meta property="og:site_name" content="Taiwo Olaniyi" />
         <meta property="article:author" content="Olaniyi Taiwo, PhD" />
         <meta property="article:published_time" content={pubDate} />
 
@@ -174,7 +174,7 @@ export function PublicArticlePage() {
                 <h1>{post.title}</h1>
                 {post.excerpt && <p className="public-article-excerpt">{post.excerpt}</p>}
                 <div className="public-article-meta">
-                  <span>The Written Record</span><i />
+                  <span>Taiwo Olaniyi</span><i />
                   <time dateTime={post.published_at ?? post.created_at}>{formatDate(post.published_at ?? post.created_at)}</time>
                   <i /><span>{readingTime(post.body)} minute read</span>
                   <button className="article-share-btn" title="Share this article" onClick={handleShare}>

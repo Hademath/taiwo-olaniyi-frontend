@@ -23,7 +23,7 @@ export function PublicLayout() {
         <NavLink to="/about" onClick={() => setMenuOpen(false)}>About Taiwo Olaniyi</NavLink>
         {cvUrl
           ? <a href={cvUrl} target="_blank" rel="noreferrer" className="pub-nav-cv" onClick={() => setMenuOpen(false)}><Download size={13} /> Download my CV</a>
-          : <Link to="/cv" onClick={() => setMenuOpen(false)}><Download size={13} /> Download my CV</Link>}
+          : <Link to="/cv" className="pub-nav-cv" onClick={() => setMenuOpen(false)}><Download size={13} /> Download my CV</Link>}
         <NavLink to="/research" onClick={() => setMenuOpen(false)}>View my research</NavLink>
         <NavLink to="/creative-works" onClick={() => setMenuOpen(false)}>Read my creative works</NavLink>
         <NavLink to="/industry" onClick={() => setMenuOpen(false)}>My industry engagements</NavLink>

@@ -20,6 +20,7 @@ import { SiteSettingsPage } from "./pages/owner/SiteSettingsPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { PublicAboutPage } from "./pages/public/PublicAboutPage";
 import { PublicAchievementsPage } from "./pages/public/PublicAchievementsPage";
+import { PublicAchievementPage } from "./pages/public/PublicAchievementPage";
 import { PublicArticlePage } from "./pages/public/PublicArticlePage";
 import { PublicCreativeWorksPage } from "./pages/public/PublicCreativeWorksPage";
 import { PublicCVPage } from "./pages/public/PublicCVPage";
@@ -30,7 +31,9 @@ import { Navigate } from "react-router-dom";
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, retry: 1 } } });
 
-const isAdminSubdomain = window.location.hostname.startsWith("admin.");
+const hostname = window.location.hostname;
+const isAdminSubdomain = hostname.startsWith("admin.");
+const isLocal = hostname === "localhost" || hostname === "127.0.0.1";
 
 const ownerRoutes = [
   { path: "/", element: <OwnerLoginPage /> },
@@ -76,6 +79,7 @@ const publicRoutes = [
       { path: "research", element: <PublicPublicationsPage /> },
       { path: "creative-works", element: <PublicCreativeWorksPage /> },
       { path: "industry", element: <PublicAchievementsPage /> },
+      { path: "industry/:id", element: <PublicAchievementPage /> },
       { path: "gallery", element: <PublicGalleryPage /> },
       { path: "articles/:slug", element: <PublicArticlePage /> },
       // Legacy redirects
@@ -86,7 +90,17 @@ const publicRoutes = [
   { path: "*", element: <NotFoundPage /> },
 ];
 
-const router = createBrowserRouter(isAdminSubdomain ? ownerRoutes : publicRoutes);
+// On localhost: serve both public and admin routes so dev can access /owner-login
+const localRoutes = [
+  publicRoutes[0],
+  ownerRoutes[1], // /owner-login
+  ownerRoutes[2], // /forgot-password
+  ownerRoutes[3], // /reset-password
+  ownerRoutes[4], // /owner/*
+  { path: "*", element: <NotFoundPage /> },
+];
+
+const router = createBrowserRouter(isAdminSubdomain ? ownerRoutes : isLocal ? localRoutes : publicRoutes);
 
 export default function App() {
   return <QueryClientProvider client={queryClient}><RouterProvider router={router} /><Toaster position="top-right" toastOptions={{ duration: 3500 }} /></QueryClientProvider>;
