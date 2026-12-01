@@ -1,5 +1,5 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from "axios";
-import type { Achievement, AchievementInput, AuthSession, Comment, Paginated, Post, PostInput, PostStatus, Publication, PublicationInput, PublicComment, SiteSetting } from "./types";
+import type { Achievement, AchievementInput, AuthSession, Comment, GalleryImage, Paginated, Post, PostInput, PostStatus, Publication, PublicationInput, PublicComment, SiteSetting } from "./types";
 import { useAuthStore } from "./auth";
 
 const baseURL = import.meta.env.VITE_API_URL ?? "http://localhost:8000/api/v1";
@@ -81,6 +81,15 @@ export const achievementsApi = {
   create: (input: AchievementInput) => api.post<{ data: Achievement }>("/admin/achievements", input).then((r) => r.data.data),
   update: (id: string, input: Partial<AchievementInput>) => api.patch<{ data: Achievement }>(`/admin/achievements/${id}`, input).then((r) => r.data.data),
   remove: (id: string) => api.delete(`/admin/achievements/${id}`),
+};
+
+export const galleryApi = {
+  publicList: () => api.get<{ data: GalleryImage[] }>("/gallery").then((r) => r.data.data),
+  list: () => api.get<{ data: GalleryImage[] }>("/admin/gallery").then((r) => r.data.data),
+  upload: (form: FormData) => api.post<{ data: GalleryImage }>("/admin/gallery", form).then((r) => r.data.data),
+  update: (id: string, data: { title?: string; caption?: string; sort_order?: number }) =>
+    api.patch<{ data: GalleryImage }>(`/admin/gallery/${id}`, data).then((r) => r.data.data),
+  remove: (id: string) => api.delete(`/admin/gallery/${id}`),
 };
 
 export const siteSettingsApi = {

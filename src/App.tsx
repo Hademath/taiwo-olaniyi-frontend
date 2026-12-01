@@ -5,6 +5,7 @@ import { OwnerLayout } from "./components/OwnerLayout";
 import { PublicLayout } from "./components/PublicLayout";
 import { RequireOwner } from "./components/RequireOwner";
 import { AchievementEditorPage } from "./pages/owner/AchievementEditorPage";
+import { GalleryPage } from "./pages/owner/GalleryPage";
 import { ForgotPasswordPage } from "./pages/owner/ForgotPasswordPage";
 import { ResetPasswordPage } from "./pages/owner/ResetPasswordPage";
 import { AchievementsPage } from "./pages/owner/AchievementsPage";
@@ -17,10 +18,15 @@ import { PublicationEditorPage } from "./pages/owner/PublicationEditorPage";
 import { PublicationsPage } from "./pages/owner/PublicationsPage";
 import { SiteSettingsPage } from "./pages/owner/SiteSettingsPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { PublicAboutPage } from "./pages/public/PublicAboutPage";
 import { PublicAchievementsPage } from "./pages/public/PublicAchievementsPage";
 import { PublicArticlePage } from "./pages/public/PublicArticlePage";
+import { PublicCreativeWorksPage } from "./pages/public/PublicCreativeWorksPage";
+import { PublicCVPage } from "./pages/public/PublicCVPage";
 import { PublicFeedPage } from "./pages/public/PublicFeedPage";
+import { PublicGalleryPage } from "./pages/public/PublicGalleryPage";
 import { PublicPublicationsPage } from "./pages/public/PublicPublicationsPage";
+import { Navigate } from "react-router-dom";
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, retry: 1 } } });
 
@@ -48,6 +54,7 @@ const ownerRoutes = [
           { path: "achievements", element: <AchievementsPage /> },
           { path: "achievements/new", element: <AchievementEditorPage /> },
           { path: "achievements/:id/edit", element: <AchievementEditorPage /> },
+          { path: "gallery", element: <GalleryPage /> },
           { path: "comments", element: <CommentsPage /> },
           { path: "settings", element: <SiteSettingsPage /> },
           { path: "*", element: <NotFoundPage /> },
@@ -64,9 +71,16 @@ const publicRoutes = [
     element: <PublicLayout />,
     children: [
       { index: true, element: <PublicFeedPage /> },
+      { path: "about", element: <PublicAboutPage /> },
+      { path: "cv", element: <PublicCVPage /> },
+      { path: "research", element: <PublicPublicationsPage /> },
+      { path: "creative-works", element: <PublicCreativeWorksPage /> },
+      { path: "industry", element: <PublicAchievementsPage /> },
+      { path: "gallery", element: <PublicGalleryPage /> },
       { path: "articles/:slug", element: <PublicArticlePage /> },
-      { path: "publications", element: <PublicPublicationsPage /> },
-      { path: "achievements", element: <PublicAchievementsPage /> },
+      // Legacy redirects
+      { path: "publications", element: <Navigate to="/research" replace /> },
+      { path: "achievements", element: <Navigate to="/industry" replace /> },
     ],
   },
   { path: "*", element: <NotFoundPage /> },

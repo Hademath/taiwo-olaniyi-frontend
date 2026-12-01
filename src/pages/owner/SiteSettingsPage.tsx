@@ -22,6 +22,8 @@ function SettingsForm({ initialData }: { initialData?: Awaited<ReturnType<typeof
   const [heroImageUrl, setHeroImageUrl] = useState(initialData?.hero_image_url ?? "");
   const [bannerFile, setBannerFile] = useState<File | null>(null);
   const [previewSrc, setPreviewSrc] = useState<string | null>(initialData?.hero_image_url ?? null);
+  const [aboutBio, setAboutBio] = useState(initialData?.about_bio ?? "");
+  const [cvUrl, setCvUrl] = useState(initialData?.cv_url ?? "");
 
   useEffect(() => {
     if (!bannerFile) return;
@@ -38,6 +40,8 @@ function SettingsForm({ initialData }: { initialData?: Awaited<ReturnType<typeof
         form.append("hero_title", heroTitle);
         form.append("hero_subtitle", heroSubtitle);
         form.append("hero_cta", heroCta);
+        form.append("about_bio", aboutBio);
+        form.append("cv_url", cvUrl);
         return siteSettingsApi.update(form);
       }
       return siteSettingsApi.update({
@@ -45,6 +49,8 @@ function SettingsForm({ initialData }: { initialData?: Awaited<ReturnType<typeof
         hero_subtitle: heroSubtitle,
         hero_cta: heroCta,
         hero_image_url: heroImageUrl || "",
+        about_bio: aboutBio,
+        cv_url: cvUrl || "",
       });
     },
     onSuccess: () => {
@@ -77,8 +83,6 @@ function SettingsForm({ initialData }: { initialData?: Awaited<ReturnType<typeof
 
       <div className="editor-layout">
         <section className="editor-main">
-          <p className="eyebrow" style={{ marginBottom: 18 }}>HERO SECTION</p>
-
           <label className="field-label">
             Headline
             <input
@@ -115,6 +119,37 @@ function SettingsForm({ initialData }: { initialData?: Awaited<ReturnType<typeof
               maxLength={120}
             />
           </label>
+
+          <p className="eyebrow" style={{ marginBottom: 18, marginTop: 36 }}>ABOUT SECTION</p>
+
+          <label className="field-label">
+            About bio
+            <textarea
+              className="excerpt-input"
+              placeholder="Write a short bio that will appear on your About page. HTML is supported."
+              value={aboutBio}
+              onChange={(e) => setAboutBio(e.target.value)}
+              rows={6}
+              maxLength={10000}
+            />
+            <small style={{ color: "var(--muted)", fontSize: 10, marginTop: 4, display: "block" }}>Shown on the public About page. Basic HTML tags are supported.</small>
+          </label>
+
+          <label className="field-label" style={{ marginTop: 16 }}>
+            CV / Résumé URL
+            <input
+              type="url"
+              className="excerpt-input"
+              style={{ padding: "10px 14px" }}
+              placeholder="https://drive.google.com/file/… or a direct PDF link"
+              value={cvUrl}
+              onChange={(e) => setCvUrl(e.target.value)}
+              maxLength={2048}
+            />
+            <small style={{ color: "var(--muted)", fontSize: 10, marginTop: 4, display: "block" }}>Link to your CV (Google Drive, Dropbox, or direct PDF URL). The "Download my CV" nav link will open this.</small>
+          </label>
+
+          <p className="eyebrow" style={{ marginBottom: 18, marginTop: 36 }}>HERO SECTION</p>
 
           {/* Live banner preview */}
           {previewSrc && (

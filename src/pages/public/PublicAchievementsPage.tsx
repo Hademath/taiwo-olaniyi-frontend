@@ -30,17 +30,15 @@ export function PublicAchievementsPage() {
   return (
     <main className="public-main">
       <Helmet>
-        <title>Achievements & Recognition | Olaniyi Taiwo, PhD — The Written Record</title>
-        <meta name="description" content="Awards, fellowships, grants, and professional recognitions received by Olaniyi Taiwo, PhD — scholar of English literature and language studies." />
-        <link rel="canonical" href="https://olaniyitaiwo.com/achievements" />
-        <meta property="og:title" content="Achievements | Olaniyi Taiwo, PhD" />
-        <meta property="og:description" content="Awards, fellowships, and professional recognitions of Olaniyi Taiwo, PhD." />
-        <meta property="og:url" content="https://olaniyitaiwo.com/achievements" />
+        <title>Industry Engagements | Taiwo Olaniyi</title>
+        <meta name="description" content="Awards, fellowships, grants, appointments, and professional engagements of Taiwo Olaniyi, PhD." />
+        <meta property="og:title" content="My Industry Engagements | Taiwo Olaniyi" />
+        <meta property="og:description" content="Awards, fellowships, and professional recognitions of Taiwo Olaniyi, PhD." />
       </Helmet>
       <div className="pub-page-wrap">
-        <p className="public-kicker">RECOGNITION</p>
-        <h1 className="pub-page-title">Achievements</h1>
-        <p className="pub-page-desc">Awards, grants, fellowships, and other professional recognitions.</p>
+        <p className="public-kicker">ENGAGEMENTS</p>
+        <h1 className="pub-page-title">My industry engagements</h1>
+        <p className="pub-page-desc">Awards, grants, fellowships, appointments, and other professional recognitions.</p>
 
         {query.isLoading
           ? <LoadingState>Loading achievements…</LoadingState>

@@ -403,3 +403,62 @@
 .ach-row-desc p:first-child, .pub-card-abstract p:first-child { margin-top: 0; }
 .ach-row-desc a, .pub-card-abstract a { color: #2f4a8f; text-decoration: underline; text-underline-offset: 2px; }
 [data-theme="dark"] .ach-row-desc a, [data-theme="dark"] .pub-card-abstract a { color: #7b9fff; }
+
+/* Research type subheadings */
+.pub-type-subheading { font-size: 15px; font-weight: 800; color: #1e2d5a; letter-spacing: -.01em; white-space: nowrap; }
+[data-theme="dark"] .pub-type-subheading { color: #7b9fff; }
+
+/* Mobile nav */
+.pub-mobile-menu-btn { display: none; background: none; border: none; cursor: pointer; color: #1a1a2e; padding: 6px; }
+.pub-nav-close { display: none; background: none; border: none; cursor: pointer; color: #fff; padding: 6px; align-self: flex-end; }
+.pub-nav-backdrop { display: none; }
+.pub-nav-cv { display: inline-flex; align-items: center; gap: 5px; }
+
+@media (max-width: 860px) {
+  .pub-mobile-menu-btn { display: flex; }
+  .public-nav { position: fixed; inset: 0 0 0 auto; z-index: 1000; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; width: min(320px, 85vw); background: #1e2d5a; padding: 24px 20px; transform: translateX(100%); transition: transform .25s ease; overflow-y: auto; }
+  .public-nav.pub-nav-open { transform: translateX(0); }
+  .pub-nav-close { display: flex; margin-bottom: 20px; }
+  .public-nav > a, .public-nav > .pub-nav-cv { display: flex; width: 100%; padding: 13px 0; border-bottom: 1px solid rgb(255 255 255 / .08); color: #c8d4f0; font-size: 14px; font-weight: 600; }
+  .public-nav > a:hover { color: #fff; }
+  .public-nav > a.active { color: #c9b97a; }
+  .pub-nav-backdrop { display: block; position: fixed; inset: 0; z-index: 999; background: rgb(0 0 0 / .4); }
+  .public-header { width: calc(100% - 48px); }
+  .public-post-grid { grid-template-columns: 1fr; }
+  .public-post-featured { grid-column: span 1; display: block; }
+}
+
+/* About page */
+.pub-about-wrap { padding-top: 60px; padding-bottom: 80px; }
+.pub-about-bio { font-size: 15px; line-height: 1.85; color: #3a3f5c; max-width: 680px; margin: 24px 0 32px; }
+.pub-about-bio p { margin: 0 0 1em; }
+.pub-about-bio a { color: #2f4a8f; text-decoration: underline; }
+.pub-about-cv-btn { display: inline-flex; align-items: center; gap: 8px; }
+[data-theme="dark"] .pub-about-bio { color: #c0c5df; }
+[data-theme="dark"] .pub-about-bio a { color: #7b9fff; }
+
+/* Gallery page */
+.pub-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 32px; }
+.pub-gallery-item { overflow: hidden; border-radius: 8px; background: #e8eaf4; }
+.pub-gallery-item img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; transition: transform .3s ease; }
+.pub-gallery-item:hover img { transform: scale(1.03); }
+.pub-gallery-item figcaption { padding: 10px 12px; }
+.pub-gallery-item figcaption strong { display: block; font-size: 12px; color: #1a1a2e; }
+.pub-gallery-item figcaption span { display: block; font-size: 11px; color: #7a7f9a; margin-top: 2px; }
+[data-theme="dark"] .pub-gallery-item { background: #1a1f35; }
+[data-theme="dark"] .pub-gallery-item figcaption strong { color: #dde1f0; }
+[data-theme="dark"] .pub-gallery-item figcaption span { color: #7a7f9e; }
+
+/* Admin gallery grid */
+.gallery-admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.gallery-admin-item { position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 4/3; background: #e8eaf4; }
+.gallery-admin-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gallery-admin-overlay { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-between; padding: 10px; background: linear-gradient(transparent 50%, rgb(0 0 0 / .55)); opacity: 0; transition: opacity .18s ease; }
+.gallery-admin-item:hover .gallery-admin-overlay { opacity: 1; }
+.gallery-admin-title { color: #fff; font-size: 11px; font-weight: 600; }
+
+/* Mobile nav dark mode */
+@media (prefers-color-scheme: dark) {
+  .pub-mobile-menu-btn { color: #dde1f0; }
+}
+[data-theme="dark"] .pub-mobile-menu-btn { color: #dde1f0; }

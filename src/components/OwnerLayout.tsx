@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Activity, ArrowUpRight, BookMarked, FileText, LogOut, Menu, MessageCircle, Search, Settings, ShieldCheck, Trophy, X } from "lucide-react";
+import { Activity, ArrowUpRight, BookMarked, FileText, Image, LogOut, Menu, MessageCircle, Search, Settings, ShieldCheck, Trophy, X } from "lucide-react";
 import { useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { authApi, postsApi } from "../api";
@@ -10,8 +10,9 @@ import { ThemeToggle } from "./ThemeToggle";
 const navigation = [
   { to: "/owner", label: "Overview", icon: Activity, end: true },
   { to: "/owner/posts", label: "Writing", icon: FileText },
-  { to: "/owner/publications", label: "Publications", icon: BookMarked },
-  { to: "/owner/achievements", label: "Achievements", icon: Trophy },
+  { to: "/owner/publications", label: "Research", icon: BookMarked },
+  { to: "/owner/achievements", label: "Engagements", icon: Trophy },
+  { to: "/owner/gallery", label: "Gallery", icon: Image },
   { to: "/owner/comments", label: "Comments", icon: MessageCircle },
   { to: "/owner/settings", label: "Site", icon: Settings },
 ];

@@ -65,5 +65,18 @@ export type SiteSetting = {
   hero_title: string | null;
   hero_subtitle: string | null;
   hero_cta: string | null;
+  about_bio: string | null;
+  cv_url: string | null;
+  og_image_url: string | null;
+  updated_at: string;
+};
+
+export type GalleryImage = {
+  id: string;
+  title: string | null;
+  caption: string | null;
+  image_url: string;
+  sort_order: number;
+  created_at: string;
   updated_at: string;
 };
