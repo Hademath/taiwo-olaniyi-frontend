@@ -3,10 +3,10 @@
 .public-brand { display: inline-flex; min-width: 0; align-items: center; gap: 11px; }
 .public-brand-mark { display: grid; width: 39px; height: 39px; flex: 0 0 auto; place-items: center; border-radius: 12px; color: #fff; background: #1e2d5a; }
 .public-brand > span:last-child { display: grid; gap: 2px; }
-.public-brand strong { color: #1a1a2e; font-size: 13px; font-weight: 800; }
-.public-brand small { color: #7a7f9a; font-size: 9px; }
+.public-brand strong { color: #1a1a2e; font-size: 15px; font-weight: 800; }
+.public-brand small { color: #7a7f9a; font-size: 11px; }
 .public-nav { display: flex; align-items: center; gap: 28px; }
-.public-nav > a { color: #6a7090; font-size: 11px; font-weight: 600; }
+.public-nav > a { color: #6a7090; font-size: 13px; font-weight: 600; }
 .public-nav > a:hover { color: #1e2d5a; }
 .public-main { flex: 1; width: 100%; }
 .public-hero { position: relative; display: flex; min-height: 430px; align-items: center; overflow: hidden; color: #fff; background-color: #1e2d5a; background-position: center; background-size: cover; padding: 62px max(6.5vw, calc((100vw - 1180px) / 2)); }
