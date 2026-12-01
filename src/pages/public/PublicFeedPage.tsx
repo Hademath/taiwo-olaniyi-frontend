@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { ArrowDown, ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Download, ExternalLink } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { achievementsApi, postsApi, publicationsApi, siteSettingsApi } from "../../api";
@@ -7,8 +7,6 @@ import { PublicPostCard } from "../../components/PublicPostCard";
 import { LoadingState } from "../../components/StateViews";
 import { messageFor } from "../../lib/format";
 import type { Achievement, Publication } from "../../types";
-
-const currentYear = new Date().getFullYear();
 
 const PUB_LABELS: Record<Publication["type"], string> = {
   article: "Article", book: "Book", chapter: "Chapter",
@@ -31,15 +29,14 @@ export function PublicFeedPage() {
   const settingsQuery = useQuery({ queryKey: ["public-site-settings"], queryFn: siteSettingsApi.publicGet, staleTime: 300_000 });
 
   const posts = feed.data?.pages.flatMap((page) => page.data) ?? [];
-  const featured = posts[0];
   const settings = settingsQuery.data;
-  const bannerImg = settings?.hero_image_url;
-  const heroStyle = bannerImg
-    ? { backgroundImage: `linear-gradient(90deg, rgb(15 25 60 / .88), rgb(15 25 60 / .44) 55%, rgb(15 25 60 / .1)), url("${bannerImg}")` }
-    : undefined;
+  const profilePhoto = settings?.profile_photo_url;
+  const cvUrl = settings?.cv_url;
 
   const recentPubs = pubsQuery.data?.data.slice(0, 3) ?? [];
   const recentAchs = achsQuery.data?.data.slice(0, 4) ?? [];
+
+  const researchAreas = ["Literary Criticism", "African Literature", "English Language Studies", "Postcolonial Theory", "Language & Identity"];
 
   return (
     <main className="public-main">
@@ -50,21 +47,35 @@ export function PublicFeedPage() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://olaniyitaiwo.com/" />
       </Helmet>
-      <section className={`public-hero ${bannerImg ? "public-hero-image" : ""}`} style={heroStyle}>
-        <div className="public-hero-copy">
-          <p className="public-kicker"><span /> AN ACADEMIC PORTFOLIO</p>
-          <h1 dangerouslySetInnerHTML={{ __html: (settings?.hero_title ?? "Language, Literature, and the power of ideas.").replace(/\band\b/, "and<br />") }} />
-          {settings?.hero_subtitle && <p>{settings.hero_subtitle}</p>}
-          <a className="public-hero-link" href="#writing">{settings?.hero_cta ?? "Explore the portfolio"} <ArrowDown size={16} /></a>
+      <section className="scholar-hero">
+        <div className="scholar-hero-inner">
+          <div className="scholar-hero-left">
+            <p className="public-kicker"><span /> AN ACADEMIC PORTFOLIO</p>
+            <h1 className="scholar-hero-name">Taiwo<br />Olaniyi</h1>
+            <p className="scholar-hero-title">Scholar · Writer · Literary Critic</p>
+            <p className="scholar-hero-bio">{settings?.hero_subtitle ?? "Essays, scholarship, and writing from a career in English literature and language."}</p>
+            <div className="scholar-hero-pills">
+              {researchAreas.map((area) => (
+                <span key={area} className="scholar-pill">{area}</span>
+              ))}
+            </div>
+            <div className="scholar-hero-ctas">
+              <a className="scholar-cta-primary" href="#writing"><BookOpen size={16} /> Read my work</a>
+              {cvUrl && (
+                <a className="scholar-cta-secondary" href={cvUrl} target="_blank" rel="noreferrer"><Download size={16} /> Download CV</a>
+              )}
+            </div>
+          </div>
+          <div className="scholar-hero-right">
+            <div className="scholar-photo-wrap">
+              {profilePhoto
+                ? <img src={profilePhoto} alt="Taiwo Olaniyi" className="scholar-photo" />
+                : <div className="scholar-photo-placeholder"><span>TО</span></div>
+              }
+              <div className="scholar-photo-ring" />
+            </div>
+          </div>
         </div>
-        {featured && (
-          <Link to={`/articles/${featured.slug}`} className="public-featured-note">
-            <span>LATEST WRITING</span>
-            <strong>{featured.title}</strong>
-            <small>{new Intl.DateTimeFormat("en", { day: "numeric", month: "short", year: "numeric" }).format(new Date(featured.published_at ?? featured.created_at))} <ArrowUpRight size={13} /></small>
-          </Link>
-        )}
-        <span className="hero-index">A PORTFOLIO IN PROGRESS <i /> {currentYear}</span>
       </section>
 
       {/* Writing */}

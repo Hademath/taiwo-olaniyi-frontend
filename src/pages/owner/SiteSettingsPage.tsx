@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowUpRight, Check, ImagePlus, Save } from "lucide-react";
+import { ArrowUpRight, Check, FileUp, ImagePlus, Save, User } from "lucide-react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
@@ -24,6 +24,9 @@ function SettingsForm({ initialData }: { initialData?: Awaited<ReturnType<typeof
   const [previewSrc, setPreviewSrc] = useState<string | null>(initialData?.hero_image_url ?? null);
   const [aboutBio, setAboutBio] = useState(initialData?.about_bio ?? "");
   const [cvUrl, setCvUrl] = useState(initialData?.cv_url ?? "");
+  const [cvPdfFile, setCvPdfFile] = useState<File | null>(null);
+  const [profilePhotoFile, setProfilePhotoFile] = useState<File | null>(null);
+  const [profilePhotoPreview, setProfilePhotoPreview] = useState<string | null>(initialData?.profile_photo_url ?? null);
 
   useEffect(() => {
     if (!bannerFile) return;
@@ -32,32 +35,42 @@ function SettingsForm({ initialData }: { initialData?: Awaited<ReturnType<typeof
     return () => URL.revokeObjectURL(url);
   }, [bannerFile]);
 
+  useEffect(() => {
+    if (!profilePhotoFile) return;
+    const url = URL.createObjectURL(profilePhotoFile);
+    setProfilePhotoPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [profilePhotoFile]);
+
   const mutation = useMutation({
     mutationFn: () => {
+      const form = new FormData();
+      form.append("hero_title", heroTitle);
+      form.append("hero_subtitle", heroSubtitle);
+      form.append("hero_cta", heroCta);
+      form.append("about_bio", aboutBio);
       if (bannerFile) {
-        const form = new FormData();
         form.append("hero_image", bannerFile);
-        form.append("hero_title", heroTitle);
-        form.append("hero_subtitle", heroSubtitle);
-        form.append("hero_cta", heroCta);
-        form.append("about_bio", aboutBio);
-        form.append("cv_url", cvUrl);
-        return siteSettingsApi.update(form);
+      } else {
+        form.append("hero_image_url", heroImageUrl || "");
       }
-      return siteSettingsApi.update({
-        hero_title: heroTitle,
-        hero_subtitle: heroSubtitle,
-        hero_cta: heroCta,
-        hero_image_url: heroImageUrl || "",
-        about_bio: aboutBio,
-        cv_url: cvUrl || "",
-      });
+      if (profilePhotoFile) {
+        form.append("profile_photo", profilePhotoFile);
+      }
+      if (cvPdfFile) {
+        form.append("cv_pdf", cvPdfFile);
+      } else {
+        form.append("cv_url", cvUrl || "");
+      }
+      return siteSettingsApi.update(form);
     },
     onSuccess: () => {
       toast.success("Site settings saved");
       client.invalidateQueries({ queryKey: ["site-settings"] });
       client.invalidateQueries({ queryKey: ["public-site-settings"] });
       setBannerFile(null);
+      setCvPdfFile(null);
+      setProfilePhotoFile(null);
     },
     onError: (error) => toast.error(messageFor(error)),
   });
@@ -142,12 +155,39 @@ function SettingsForm({ initialData }: { initialData?: Awaited<ReturnType<typeof
               className="excerpt-input"
               style={{ padding: "10px 14px" }}
               placeholder="https://drive.google.com/file/… or a direct PDF link"
-              value={cvUrl}
-              onChange={(e) => setCvUrl(e.target.value)}
+              value={cvPdfFile ? "" : cvUrl}
+              disabled={Boolean(cvPdfFile)}
+              onChange={(e) => { setCvUrl(e.target.value); setCvPdfFile(null); }}
               maxLength={2048}
             />
-            <small style={{ color: "var(--muted)", fontSize: 10, marginTop: 4, display: "block" }}>Link to your CV (Google Drive, Dropbox, or direct PDF URL). The "Download my CV" nav link will open this.</small>
+            <small style={{ color: "var(--muted)", fontSize: 10, marginTop: 4, display: "block" }}>Paste a URL, or upload a PDF below. The "Download my CV" nav link will open this.</small>
           </label>
+
+          <label className="upload-zone" style={{ minHeight: 72, marginTop: 10 }}>
+            {cvPdfFile
+              ? <div className="file-selected"><Check size={17} /><span>{cvPdfFile.name}</span></div>
+              : <><FileUp size={18} /><span>Upload PDF CV</span><small>PDF, up to 50 MB</small></>
+            }
+            <input
+              type="file"
+              accept="application/pdf"
+              onChange={(e) => {
+                const f = e.target.files?.[0] ?? null;
+                setCvPdfFile(f);
+                if (f) setCvUrl("");
+              }}
+            />
+          </label>
+          {cvPdfFile && (
+            <button
+              type="button"
+              className="button button-quiet button-small"
+              style={{ marginTop: 8 }}
+              onClick={() => setCvPdfFile(null)}
+            >
+              Remove PDF
+            </button>
+          )}
 
           <p className="eyebrow" style={{ marginBottom: 18, marginTop: 36 }}>HERO SECTION</p>
 
@@ -220,6 +260,37 @@ function SettingsForm({ initialData }: { initialData?: Awaited<ReturnType<typeof
           <div className="aside-card" style={{ marginTop: 0 }}>
             <h3>How it works</h3>
             <p>The banner you upload here appears on your public landing page hero. If no banner is set, the hero shows as a solid navy gradient. The headline, subtitle, and call-to-action text are always displayed on top of the image.</p>
+          </div>
+
+          <div className="aside-card">
+            <h3>Profile photo</h3>
+            <p>Shown prominently on the homepage hero alongside your name and tagline.</p>
+            <label className="upload-zone" style={{ minHeight: 100 }}>
+              {profilePhotoFile
+                ? <div className="file-selected"><Check size={17} /><span>{profilePhotoFile.name}</span></div>
+                : profilePhotoPreview
+                  ? <div className="profile-photo-preview" style={{ backgroundImage: `url(${profilePhotoPreview})` }}><span>Change photo</span></div>
+                  : <><User size={22} /><span>Choose a photo</span><small>JPEG, PNG or WebP, up to 20 MB</small></>
+              }
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={(e) => {
+                  const f = e.target.files?.[0] ?? null;
+                  setProfilePhotoFile(f);
+                }}
+              />
+            </label>
+            {(profilePhotoPreview || profilePhotoFile) && (
+              <button
+                type="button"
+                className="button button-quiet button-small"
+                style={{ marginTop: 8, width: "100%" }}
+                onClick={() => { setProfilePhotoFile(null); setProfilePhotoPreview(null); }}
+              >
+                Remove photo
+              </button>
+            )}
           </div>
         </aside>
       </div>

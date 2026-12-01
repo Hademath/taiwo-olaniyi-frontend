@@ -39,7 +39,7 @@ export function PublicCreativeWorksPage() {
           ? <div className="public-loading"><LoadingState>Loading works…</LoadingState></div>
           : !posts.length
             ? <div className="pub-page-wrap public-empty"><p className="public-kicker">COMING SOON</p><h3>Creative works will appear here.</h3></div>
-            : <>
+            : <div className="pub-page-wrap" style={{ paddingTop: 0 }}>
                 <div className="public-post-grid">{posts.map((post, i) => <PublicPostCard key={post.id} post={post} featured={i === 0} />)}</div>
                 {feed.hasNextPage && (
                   <div className="load-more-wrap">
@@ -48,7 +48,7 @@ export function PublicCreativeWorksPage() {
                     </button>
                   </div>
                 )}
-              </>}
+              </div>}
     </main>
   );
 }

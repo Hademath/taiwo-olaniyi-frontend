@@ -68,6 +68,7 @@ export type SiteSetting = {
   about_bio: string | null;
   cv_url: string | null;
   og_image_url: string | null;
+  profile_photo_url: string | null;
   updated_at: string;
 };
 
